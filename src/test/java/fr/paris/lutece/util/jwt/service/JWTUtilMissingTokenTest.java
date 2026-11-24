@@ -40,9 +40,12 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Map;
 
+import javax.crypto.SecretKey;
+
 import org.junit.jupiter.api.Test;
 
 import fr.paris.lutece.test.mocks.MockHttpServletRequest;
+import io.jsonwebtoken.security.Keys;
 
 /**
  * A request without a JWT, or with a malformed one, is refused instead of accepted or failing
@@ -51,6 +54,7 @@ public class JWTUtilMissingTokenTest
 {
     private static final String HEADER = "X-Lutece-JWT";
     private static final Map<String, String> CLAIMS = Map.of( "iss", "lutece" );
+    private static final SecretKey KEY = Keys.hmacShaKeyFor( "0123456789abcdef0123456789abcdef".getBytes( StandardCharsets.UTF_8 ) );
 
     private static String unsecuredJWT( String strPayload )
     {
@@ -87,5 +91,13 @@ public class JWTUtilMissingTokenTest
     {
         assertFalse( JWTUtil.checkUnsecuredPayloadValues( request( HEADER, "abc" ), HEADER, CLAIMS ) );
         assertFalse( JWTUtil.checkUnsecuredPayloadValues( request( HEADER, "" ), HEADER, CLAIMS ) );
+    }
+
+    @Test
+    public void testSignatureWithoutToken( )
+    {
+        assertFalse( JWTUtil.checkSignature( request( null, null ), HEADER, KEY ) );
+        assertFalse( JWTUtil.checkSignature( request( "Authorization", "Bearer " ), HEADER, KEY ) );
+        assertFalse( JWTUtil.checkSignature( (String) null, KEY ) );
     }
 }

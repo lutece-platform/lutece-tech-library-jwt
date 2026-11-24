@@ -271,6 +271,11 @@ public class JWTUtil
      */
     public static boolean checkSignature( String strBase64JWT, Key key )
     {
+        // no token: nothing to verify (the parser throws an IllegalArgumentException, not a JwtException)
+        if ( strBase64JWT == null || strBase64JWT.isEmpty( ) )
+        {
+            return false;
+        }
         try
         {
             if (key instanceof SecretKey)
@@ -283,7 +288,7 @@ public class JWTUtil
             }
         }
 
-        catch( JwtException e )
+        catch( JwtException | IllegalArgumentException e )
         {
             return false;
         }
