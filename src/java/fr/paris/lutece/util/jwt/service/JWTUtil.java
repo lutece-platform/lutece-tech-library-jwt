@@ -84,26 +84,29 @@ public class JWTUtil
             strBase64JWT = getAuthorizationBearerValue( request );
         }
 
-        if ( strBase64JWT != null )
+        // no token: the claims cannot be checked
+        if ( strBase64JWT == null || strBase64JWT.isEmpty( ) )
+        {
+            return false;
+        }
+
+        try
         {
             String strUnsecuredBase64JWT = getUnsecuredBase64JWT( strBase64JWT );
-            try
+            Claims claims = Jwts.parser( ).unsecured( ).build( ).parseUnsecuredClaims( strUnsecuredBase64JWT ).getPayload( );
+
+            for ( Entry<String, String> entry : claimsToCheck.entrySet( ) )
             {
-                Claims claims = Jwts.parser( ).unsecured( ).build( ).parseUnsecuredClaims( strUnsecuredBase64JWT ).getPayload( );
-                
-                for ( Entry<String, String> entry : claimsToCheck.entrySet( ) )
+                if ( !claims.get( entry.getKey( ), String.class ).equals( entry.getValue( ) ) )
                 {
-                    if ( !claims.get( entry.getKey( ), String.class ).equals( entry.getValue( ) ) )
-                    {
-                        return false;
-                    }
+                    return false;
                 }
             }
-            catch( Exception e )
-            {
-                LOGGER.error( "Unable to check JWT payload for checking claims", e );
-                return false;
-            }
+        }
+        catch( Exception e )
+        {
+            LOGGER.error( "Unable to check JWT payload for checking claims", e );
+            return false;
         }
         return true;
     }
