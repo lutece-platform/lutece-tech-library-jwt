@@ -7,7 +7,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>fr.paris.lutece.plugins</groupId>
     <artifactId>library-jwt</artifactId>
-    <version>3.0.1-beta-01</version>
+    <version>3.0.1-SNAPSHOT</version>
     <name>Library JWT</name>
     <packaging>jar</packaging>
     <description>JWT library</description>
