@@ -92,6 +92,12 @@ public class JWTUtil
 
         try
         {
+            if ( strBase64JWT.split( "\\." ).length < 2 )
+            {
+                // the value comes from the request: this is not an error of the application
+                LOGGER.info( "The token of the request is not a JWT, it is refused" );
+                return false;
+            }
             String strUnsecuredBase64JWT = getUnsecuredBase64JWT( strBase64JWT );
             Claims claims = Jwts.parser( ).unsecured( ).build( ).parseUnsecuredClaims( strUnsecuredBase64JWT ).getPayload( );
 
