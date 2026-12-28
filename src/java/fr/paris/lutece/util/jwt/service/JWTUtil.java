@@ -111,7 +111,8 @@ public class JWTUtil
         }
         catch( Exception e )
         {
-            LOGGER.error( "Unable to check JWT payload for checking claims", e );
+            // the token comes from the request: this is not an error of the application
+            LOGGER.info( "The claims of the token of the request cannot be read, it is refused: {}", e.getClass( ).getSimpleName( ) );
             return false;
         }
         return true;
@@ -153,7 +154,7 @@ public class JWTUtil
             }
             catch( Exception e )
             {
-                LOGGER.error( "Unable to get JWT Payload value", e );
+                LOGGER.info( "The token of the request cannot be read, it is refused: {}", e.getClass( ).getSimpleName( ) );
                 return false;
             }
         }
