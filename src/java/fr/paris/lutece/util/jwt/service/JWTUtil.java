@@ -40,7 +40,7 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 
-import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
 import java.security.Key;
 import java.security.PublicKey;
 import java.time.Instant;
@@ -233,15 +233,8 @@ public class JWTUtil
      */
     public static Key getKey( String strSecretKey, String strAlgoName )
     {
-        try
-        {
-            Key key = new SecretKeySpec( strSecretKey.getBytes( "UTF-8"), strAlgoName );
-            return Keys.hmacShaKeyFor( key.getEncoded( ) );
-        }
-        catch ( UnsupportedEncodingException e )
-        {
-        }
-        return null;
+        Key key = new SecretKeySpec( strSecretKey.getBytes( StandardCharsets.UTF_8 ), strAlgoName );
+        return Keys.hmacShaKeyFor( key.getEncoded( ) );
     }
 
     /*
