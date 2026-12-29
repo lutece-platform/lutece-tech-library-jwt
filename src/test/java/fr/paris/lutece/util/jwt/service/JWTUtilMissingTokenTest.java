@@ -100,4 +100,15 @@ public class JWTUtilMissingTokenTest
         assertFalse( JWTUtil.checkSignature( request( "Authorization", "Bearer " ), HEADER, KEY ) );
         assertFalse( JWTUtil.checkSignature( (String) null, KEY ) );
     }
+
+    @Test
+    public void testSignedPayload( )
+    {
+        String strToken = JWTUtil.buildBase64JWT( CLAIMS, null, "HS256", KEY );
+        assertTrue( JWTUtil.checkPayloadValues( request( HEADER, strToken ), KEY, HEADER, CLAIMS ) );
+        assertFalse( JWTUtil.checkPayloadValues( request( HEADER, strToken ), KEY, HEADER, Map.of( "iss", "other" ) ) );
+        assertFalse( JWTUtil.checkPayloadValues( request( HEADER, strToken ), KEY, HEADER, Map.of( "missing", "lutece" ) ) );
+        assertFalse( JWTUtil.checkPayloadValues( request( null, null ), KEY, HEADER, CLAIMS ) );
+        assertFalse( JWTUtil.checkPayloadValues( request( HEADER, "" ), KEY, HEADER, CLAIMS ) );
+    }
 }

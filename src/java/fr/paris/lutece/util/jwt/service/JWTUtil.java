@@ -151,6 +151,7 @@ public class JWTUtil
                         }
                     }
                 }
+                return claims != null;
             }
             catch( Exception e )
             {
@@ -158,7 +159,7 @@ public class JWTUtil
                 return false;
             }
         }
-        return true;
+        return false;
     }
     
     /**
